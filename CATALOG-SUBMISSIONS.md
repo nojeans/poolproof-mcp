@@ -1,41 +1,40 @@
-# Poolproof Catalog Submission Checklist
+# Poolproof Catalog Status (Verified 2026-12-27)
 
-All copy-paste metadata for listing Poolproof (`https://poolproof.ru`, `https://github.com/nojeans/poolproof-mcp`) across MCP and x402 catalogs.
+All live listings and submission statuses for Poolproof (`https://poolproof.ru`, `https://github.com/nojeans/poolproof-mcp`, `https://www.npmjs.com/package/poolproof-mcp`).
 
 - **Name:** `Poolproof` / `poolproof-mcp`
-- **Website:** `https://poolproof.ru`
-- **Repository:** `https://github.com/nojeans/poolproof-mcp`
-- **Remote MCP (Streamable HTTP):** `https://poolproof.ru/mcp`
-- **OpenAPI 3.1:** `https://poolproof.ru/openapi.json`
-- **x402 Discovery:** `https://poolproof.ru/.well-known/x402`
-- **Tagline:** 16 machine-payable DeFi/Solana verification checks and open-web/domain utilities (`$0.003–$0.020` Base USDC via x402, free tier `3/h/IP`, no API keys).
-- **Tags:** `mcp`, `x402`, `defi`, `solana`, `base`, `usdc`, `reader`, `markdown`, `pdf`, `dns`, `rdap`, `ssl`, `github`, `arxiv`, `telegram`, `agent-tools`
+- **npm Package:** `https://www.npmjs.com/package/poolproof-mcp` (`npx -y poolproof-mcp`, `1.0.0`)
+- **Repository:** `https://github.com/nojeans/poolproof-mcp` (12 discovery topics added)
+- **Remote MCP (Streamable HTTP):** `https://poolproof.ru/mcp` (`16` interactive JSON tools)
+- **OpenAPI 3.1 (`1.3.0`):** `https://poolproof.ru/openapi.json` (`17` endpoints)
+- **x402 Discovery:** `https://poolproof.ru/.well-known/x402` (`17` endpoints, Base USDC `eip155:8453`)
 
 ---
 
-## 1. Coinbase x402 Bazaar — LIVE (`17/17`)
-- Indexed via Coinbase CDP Facilitator across all 17 endpoints (16 interactive JSON tools + `/v1/export/creators` bulk `.csv.gz` export) with x402 v2 Bazaar discovery schemas and per-endpoint tags.
+## Live / Auto-Indexed Catalogs ($0)
 
-## 2. Official MCP Registry (`registry.modelcontextprotocol.io`)
-- `server.json` is included in the repo root (`io.github.nojeans/poolproof-mcp`).
-- `poolproof-mcp@1.0.0` is published on npm (`npx -y poolproof-mcp`).
-- Publish command (GitHub OAuth namespace `io.github.nojeans/*`):
-  ```bash
-  mcp-publisher login github
-  mcp-publisher publish server.json
-  ```
-- Domain verification endpoint `https://poolproof.ru/.well-known/mcp-registry-auth` is already live if publishing under `ru.poolproof/*`.
+1. **Coinbase x402 Bazaar — LIVE (`17/17`)**
+   - Indexed via Coinbase CDP Facilitator across all 17 endpoints (16 interactive JSON tools `$0.003–$0.020` + `/v1/export/creators` `$0.250` hourly `.csv.gz` export of 772k+ deployers).
+2. **Official MCP Registry (`registry.modelcontextprotocol.io`) — LIVE (`2` entries)**
+   - `io.github.nojeans/poolproof-mcp@1.0.0` (`status: "active"`, published via GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml`).
+   - Verify: `https://registry.modelcontextprotocol.io/v0/servers?search=poolproof-mcp`
+   - Legacy remote entry `ru.poolproof/checks` is also still `active`.
+3. **Glama (`glama.ai`) — LIVE (Auto-Indexed)**
+   - Stdio package: `https://glama.ai/mcp/servers/nojeans/poolproof-mcp` (license **A**, quality **A**, maintenance **B**)
+   - Remote connector: `https://glama.ai/mcp/connectors/ru.poolproof/checks`
+   - Note: Claiming/editing manually via "Add Server" requires account sign-up + Altcha CAPTCHA.
 
-## 3. Smithery (`https://smithery.ai/new`)
-- `smithery.yaml` is included in the repo root.
-- Connect GitHub repository `https://github.com/nojeans/poolproof-mcp` (or register remote Streamable HTTP URL `https://poolproof.ru/mcp`).
+## Checked Catalogs — Status & Reason (Not Submitted at $0 Budget)
 
-## 4. MCP Market / `mcp.so`
-- Submit `https://github.com/nojeans/poolproof-mcp` (stdio via `npx -y poolproof-mcp`) and remote URL `https://poolproof.ru/mcp`.
-- Highlight: 16 tools, no API key required, free tier `3/h/IP`, seamless x402 Base USDC auto-pay.
-
-## 5. PayAPI Market / Agentic Market (x402 directories)
-- Submit `https://poolproof.ru/.well-known/x402` and `https://poolproof.ru/openapi.json` (Base USDC, `eip155:8453`).
-- Key highlight categories:
-  - Web & Agent Utilities: `/v1/read` (`$0.004`), `/v1/domain-intel` (`$0.004`), `/v1/http-check` (`$0.003`), `/v1/github-repo` (`$0.004`), `/v1/arxiv` (`$0.003`), `/v1/tg-channel` (`$0.004`).
-  - DeFi & Solana Intelligence: `/v1/deployer-batch` (`$0.015`, GET 50 / POST 100), `/v1/export/creators` (`$0.250`, hourly `.csv.gz` bulk export of 772k+ deployers), `/v1/launches` (`$0.008`), `/v1/safety` (`$0.008`), `/v1/exit-cost` (`$0.010`), `/v1/stable` (`$0.010`), `/v1/known` (`$0.020`).
+4. **PulseMCP (`pulsemcp.com/submit`) — PAUSED (Auto-picks from Official MCP Registry)**
+   - Manual submissions paused since Sep 3, 2026; PulseMCP explicitly advises publishing to the Official MCP Registry for automatic pickup (already completed).
+5. **Smithery (`smithery.ai`) — SHUT DOWN Self-Serve**
+   - Smithery shut down proxy, CLI, accounts, and `/new` on Oct 31, 2026 (now part of Arcade.dev as a curated directory of verified servers).
+6. **MCP.so (`mcp.so/submit`) — PAID ONLY (`$69` Standard / `$99` Launch Boost)**
+   - No free submission option found; skipped per `$0` budget.
+7. **MCP Market (`mcpmarket.com/submit`) — PAID ONLY (`$29` one-time)**
+   - No free submission button; `/server/poolproof-mcp` currently 404; skipped per `$0` budget.
+8. **PayAI Ecosystem (`payai.network/ecosystem`) — REQUIRES TWITTER/X, LOGO & PAYAI STATEMENT**
+   - Submission via GitHub issue (`PayAINetwork/payai-website` `add-project.yml`) requires live primary PayAI settlement proof, public PayAI statement URL, Twitter/X URL, and uploaded square logo PNG/JPG/WebP. Poolproof uses Coinbase CDP as primary facilitator and PayAI as fallback.
+9. **x402.org (`/ecosystem`) — 404**
+   - Ecosystem directory link removed; homepage links only to `github.com/x402-foundation/x402`.
