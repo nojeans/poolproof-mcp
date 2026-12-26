@@ -1,0 +1,56 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.nojeans/poolproof-mcp",
+  "description": "16 DeFi/Solana checks and open-web/domain utilities with free tier and x402 Base USDC auto-pay.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/nojeans/poolproof-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "poolproof-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "POOLPROOF_EVM_PRIVATE_KEY",
+          "description": "Optional Base wallet private key (0x + 64 hex) for automatic x402 v2 USDC micro-payments after the free tier limit.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "POOLPROOF_PAYMENT_MODE",
+          "description": "Payment mode: auto (default, free tier then x402), paid (always x402), or free (never pay).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "POOLPROOF_MAX_PRICE_USDC",
+          "description": "Maximum USDC allowed per single paid tool call (default: 0.025).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "POOLPROOF_MAX_SESSION_USDC",
+          "description": "Maximum cumulative USDC allowed per MCP session (default: 0.50).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://poolproof.ru/mcp"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "poolproof-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.nojeans/poolproof-mcp",
+  "description": "MCP server for Poolproof — 16 machine-payable DeFi/Solana verification checks and open-web/domain utilities with seamless x402 Base USDC auto-pay",
+  "type": "module",
+  "bin": {
+    "poolproof-mcp": "./bin/poolproof-mcp.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "smithery.yaml"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/poolproof-mcp.mjs",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nojeans/poolproof-mcp.git"
+  },
+  "homepage": "https://poolproof.ru",
+  "bugs": {
+    "url": "https://github.com/nojeans/poolproof-mcp/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "ai-agents",
+    "base",
+    "usdc",
+    "defi",
+    "solana",
+    "markdown",
+    "pdf",
+    "dns",
+    "rdap",
+    "whois",
+    "arxiv",
+    "github",
+    "telegram"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "viem": "^2.58.15"
+  }
+}

@@ -1,0 +1,353 @@
+export const FALLBACK_TOOLS = [
+  {
+    "name": "pool",
+    "description": "Yield pool safety: peg of every underlying asset, yield sustainability, emission dependence, exit depth. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/pool",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pool": {
+          "type": "string",
+          "description": "DefiLlama pool id (uuid), from https://yields.llama.fi/pools"
+        }
+      },
+      "required": [
+        "pool"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "exit_cost",
+    "description": "Real cost of exiting a Solana position AT YOUR SIZE — live route, not theoretical slippage. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.010 per call over x402 at /v1/exit-cost",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mint": {
+          "type": "string",
+          "description": "Solana token mint address"
+        },
+        "size": {
+          "type": "number",
+          "description": "Position size in whole tokens — the quote is for YOUR size"
+        }
+      },
+      "required": [
+        "mint",
+        "size"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "chain",
+    "description": "Is this chain alive: TVL trend over 1y/6m/90d/30d. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.003 per call over x402 at /v1/chain",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chain": {
+          "type": "string",
+          "description": "Chain name as used by DefiLlama"
+        }
+      },
+      "required": [
+        "chain"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "launch",
+    "description": "Who launched this pump.fun token and what happened to their previous ones: launch count, graduation record, and whether the creator bought their own bonding curve. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/launch",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mint": {
+          "type": "string",
+          "description": "Solana mint address of the pump.fun token"
+        }
+      },
+      "required": [
+        "mint"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "launches",
+    "description": "Live feed of pump.fun launches from the last 24h with creator context: who deployed each one, how many they launched before, whether they bought their own bonding curve. Poll with ?since= for only what is new. This history cannot be reconstructed afterwards. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.008 per call over x402 at /v1/launches",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "since": {
+          "type": "integer",
+          "description": "Unix timestamp; return only launches recorded after it. Pass next_since from your previous call to poll incrementally."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "description": "How many launches to return, newest first. Default 50."
+        },
+        "only": {
+          "type": "string",
+          "enum": [
+            "first_time",
+            "serial",
+            "bought_curve",
+            "graduated",
+            "clean"
+          ],
+          "description": "Keep only launches carrying this trait. clean = no flags raised."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "known",
+    "description": "Do we hold a research note on this asset, protocol, chain or role that no price feed or TVL number will tell you: dead redemption bridges, ticker collisions, ended points programmes, closed marketplaces, capital gates. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.020 per call over x402 at /v1/known",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "Asset symbol, protocol name, chain name or contract address"
+        }
+      },
+      "required": [
+        "q"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "stable",
+    "description": "Is this stablecoin's $1 peg a hard anchor or a soft peg: does its price historically return to $1 (a redemption/arbitrage anchor) or sit below it (the market pricing risk), and is it dislocated right now. Flags SOFT_PEG, BROKEN_HISTORY, DISLOCATION. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.010 per call over x402 at /v1/stable",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asset": {
+          "type": "string",
+          "description": "Stablecoin symbol (e.g. USDC) or CoinGecko id"
+        }
+      },
+      "required": [
+        "asset"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "safety",
+    "description": "Is this Solana token safe to touch: mint and freeze authority status, top-holder concentration, Token-2022 transfer risks, and the deployer's full launch record from our own recording. Flags MINT_AUTHORITY_LIVE, FREEZE_AUTHORITY_LIVE, CONCENTRATED, TOKEN_2022, SERIAL_DEPLOYER, DEPLOYER_NEVER_GRADUATED. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.008 per call over x402 at /v1/safety",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mint": {
+          "type": "string",
+          "description": "Solana token mint address"
+        }
+      },
+      "required": [
+        "mint"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "deployer",
+    "description": "The full launch record of a Solana wallet from our own live recording: how many tokens it deployed, how many reached the exchange, its graduation rate against measured base rates, and whether it is a serial minter with no survivors. Data no feed reconstructs. Flags serial_minter, never_graduated. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.008 per call over x402 at /v1/deployer",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallet": {
+          "type": "string",
+          "description": "Solana wallet address of the deployer"
+        }
+      },
+      "required": [
+        "wallet"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read",
+    "description": "Extract clean Markdown and metadata from any open web page or PDF (up to 5 MB / 50 pages) to save agent context. Open public sources only — detects and flags anti-bot/CAPTCHA walls honestly without bypassing. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.004 per call over x402 at /v1/read",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Public http:// or https:// URL of a web page or PDF (ports 80/443 only)"
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 50000,
+          "description": "Maximum Markdown characters to return. Default 20000."
+        },
+        "include_links": {
+          "type": "boolean",
+          "description": "Keep inline Markdown hyperlinks. Default true."
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "domain_intel",
+    "description": "Domain and infrastructure intelligence in one call: DNS records (A/AAAA/CNAME/MX/NS/TXT/CAA/SOA), SPF/DMARC email auth, IANA RDAP registration/expiry/registrar, TLS certificate audit, and IP/ASN lookup via Team Cymru. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.004 per call over x402 at /v1/domain-intel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "Domain name without scheme or path (e.g. example.com)"
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "http_check",
+    "description": "HTTP availability, full redirect chain with per-hop latency/IP/status, TLS summary, security headers audit (HSTS/CSP/XCTO/XFO/Referrer-Policy), and passive tech/meta/robots inspection. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.003 per call over x402 at /v1/http-check",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Public http:// or https:// URL to probe (ports 80/443 only)"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "github_repo",
+    "description": "Public GitHub repository intelligence via official GitHub REST API: metadata, topics, license, activity, latest releases, and clean README excerpt. Flags ARCHIVED, FORK, NO_LICENSE, STALE_REPO. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.004 per call over x402 at /v1/github-repo",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string",
+          "description": "GitHub repository as owner/name or https://github.com/owner/name"
+        },
+        "include_readme": {
+          "type": "boolean",
+          "description": "Include README excerpt in Markdown. Default true."
+        },
+        "max_readme_chars": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 15000,
+          "description": "Maximum README characters to return. Default 6000."
+        }
+      },
+      "required": [
+        "repo"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "arxiv",
+    "description": "Official ArXiv Atom API paper lookup by ID or keyword search returning clean structured JSON and an agent-ready Markdown digest. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.003 per call over x402 at /v1/arxiv",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ArXiv paper ID or URL (e.g. 1706.03762). Provide either id or q."
+        },
+        "q": {
+          "type": "string",
+          "description": "Search query (2-200 chars). Provide either id or q."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Max search results (1-10, default 5)."
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "lastUpdatedDate",
+            "submittedDate"
+          ],
+          "description": "Sort order for search queries. Default relevance."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "tg_channel",
+    "description": "Public Telegram channel metadata and newest posts with cursor pagination (?before=) from open t.me/s/ previews. Flags private/unavailable channels honestly. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.004 per call over x402 at /v1/tg-channel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "Public Telegram channel username, @handle, or https://t.me/s/<channel> URL"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "How many newest posts to return (1-20, default 10)."
+        },
+        "before": {
+          "type": "integer",
+          "description": "Pagination cursor: pass next_before from previous call for older posts."
+        }
+      },
+      "required": [
+        "channel"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "deployer_batch",
+    "description": "Batch Solana deployer reputation lookup from our live recording (771k+ wallets, 3.3M+ launches): GET up to 50 comma-separated wallets or POST JSON {wallets:[...]} up to 100 wallets in one call. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.015 per call over x402 at /v1/deployer-batch",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "wallets": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            }
+          ],
+          "description": "Comma-separated Solana deployer wallet addresses (1-100) or JSON array of strings."
+        }
+      },
+      "required": [
+        "wallets"
+      ],
+      "additionalProperties": false
+    }
+  }
+];

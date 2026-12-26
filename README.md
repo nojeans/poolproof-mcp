@@ -1,0 +1,135 @@
+# poolproof-mcp
+
+Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **16 machine-payable tools** combining DeFi/Solana verification checks (including a live pump.fun creator ledger covering 771k+ deployers and 3.3M+ launches) with open-web, domain, and public-source utilities for autonomous AI agents.
+
+**No accounts, no API keys, no monthly subscriptions.** Try any tool on the free tier (`3 calls/hour/IP`), or pass an optional Base USDC wallet key to let `poolproof-mcp` automatically settle `$0.003–$0.020` micro-payments over **x402 v2** when the free tier limit is reached.
+
+> **Facts only, never advice.** Open public sources only — Poolproof **never** bypasses CAPTCHAs, anti-bot challenges (Cloudflare/Turnstile/DataDome), or paywalls. Blocked pages return an honest `BLOCKED_OR_CHALLENGE` flag.
+
+---
+
+## Quick Start
+
+### Option 1: One-line `stdio` MCP proxy (free tier + optional x402 auto-pay)
+
+From GitHub right now (no npm login needed):
+
+```bash
+npx -y github:nojeans/poolproof-mcp
+```
+
+Or once published on npm:
+
+```bash
+npx -y poolproof-mcp
+```
+
+### Option 2: Direct remote Streamable HTTP MCP (free tier only, zero install)
+
+```text
+https://poolproof.ru/mcp
+```
+
+---
+
+## Client Configuration
+
+### Claude Desktop / Cursor (`mcpServers`)
+
+```json
+{
+  "mcpServers": {
+    "poolproof": {
+      "command": "npx",
+      "args": ["-y", "github:nojeans/poolproof-mcp"],
+      "env": {
+        "POOLPROOF_PAYMENT_MODE": "auto",
+        "POOLPROOF_MAX_PRICE_USDC": "0.025",
+        "POOLPROOF_MAX_SESSION_USDC": "0.50"
+      }
+    }
+  }
+}
+```
+
+To enable seamless x402 v2 Base USDC auto-pay after the free tier limit, add a **dedicated low-balance Base wallet**:
+
+```json
+"POOLPROOF_EVM_PRIVATE_KEY": "0x..."
+```
+
+> **Security note:** Never put a main treasury wallet key in any MCP config. Use a dedicated hot wallet funded with only a small Base USDC balance (e.g. `$1–$5`). `poolproof-mcp` enforces hard per-call (`POOLPROOF_MAX_PRICE_USDC`), cumulative session (`POOLPROOF_MAX_SESSION_USDC`), chain (`eip155:8453`), USDC contract (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), and recipient (`POOLPROOF_ALLOWED_PAY_TO`, pinned to Poolproof's official wallet by default) checks before signing any EIP-3009 authorization.
+
+### Claude Code
+
+```bash
+claude mcp add poolproof -- npx -y github:nojeans/poolproof-mcp
+```
+
+Or direct HTTP:
+
+```bash
+claude mcp add --transport http poolproof https://poolproof.ru/mcp
+```
+
+---
+
+## All 16 Tools
+
+### Open-Web, Domain & Public-Source Utilities
+
+| MCP Tool | HTTP Endpoint | Price (USDC) | Description |
+|---|---|---:|---|
+| `read` | `GET /v1/read` | `$0.004` | Open web page or PDF (up to 5 MB / 50 pages) → clean Markdown + metadata |
+| `domain_intel` | `GET /v1/domain-intel` | `$0.004` | DNS (`A/AAAA/CNAME/MX/NS/TXT/CAA/SOA`), SPF/DMARC, IANA RDAP, TLS audit, IP/ASN |
+| `http_check` | `GET /v1/http-check` | `$0.003` | HTTP status, redirect chain (per-hop latency/IP), TLS summary, security headers, passive tech/meta |
+| `github_repo` | `GET /v1/github-repo` | `$0.004` | GitHub REST API metadata, license, latest releases, and README excerpt |
+| `arxiv` | `GET /v1/arxiv` | `$0.003` | ArXiv Atom API paper lookup by ID or keyword search → JSON + Markdown digest |
+| `tg_channel` | `GET /v1/tg-channel` | `$0.004` | Public Telegram channel info and newest posts (`t.me/s/` with `?before=` cursor) |
+
+### DeFi & Solana Verification Checks
+
+| MCP Tool | HTTP Endpoint | Price (USDC) | Description |
+|---|---|---:|---|
+| `chain` | `GET /v1/chain` | `$0.003` | Chain vitality: TVL trend over 1y / 6m / 90d / 30d |
+| `pool` | `GET /v1/pool` | `$0.005` | Yield pool safety: underlying pegs, APY sustainability, emission dependence, exit depth |
+| `launch` | `GET /v1/launch` | `$0.005` | pump.fun creator history: launch count, graduation record, self-buy curve flag |
+| `launches` | `GET /v1/launches` | `$0.008` | Live 24h feed of pump.fun launches with creator context (poll with `?since=`) |
+| `safety` | `GET /v1/safety` | `$0.008` | Solana token safety: mint/freeze authority, concentration, Token-2022 + deployer record |
+| `deployer` | `GET /v1/deployer` | `$0.008` | Full recorded launch history of a Solana wallet (771k+ deployers since 2026-08-10) |
+| `deployer_batch` | `GET/POST /v1/deployer-batch` | `$0.015` | Batch check up to 50 wallets (`GET`) or 100 wallets (`POST` JSON) in one call |
+| `exit_cost` | `GET /v1/exit-cost` | `$0.010` | Real Solana exit cost at *your* size quoted against a live router |
+| `stable` | `GET /v1/stable` | `$0.010` | Stablecoin peg analysis: hard anchor vs soft peg (90d history + live dislocation) |
+| `known` | `GET /v1/known` | `$0.020` | 62 curated research notes feeds miss (dead bridges, ticker collisions, ended points) |
+
+---
+
+## Environment Variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `POOLPROOF_EVM_PRIVATE_KEY` | *(unset)* | Optional Base wallet private key (`0x` + 64 hex) for x402 v2 auto-pay |
+| `POOLPROOF_PAYMENT_MODE` | `auto` | `auto` (free tier → x402 on 429), `paid` (always x402), or `free` (never pay) |
+| `POOLPROOF_MAX_PRICE_USDC` | `0.025` | Maximum USDC allowed per single paid call |
+| `POOLPROOF_MAX_SESSION_USDC` | `0.50` | Maximum cumulative USDC spent across a session (concurrency-safe) |
+| `POOLPROOF_ALLOWED_PAY_TO` | `0x11Efa031D56316bD63720d172f9d5c1448e9a21F` | Pinned recipient address for `https://poolproof.ru` |
+| `POOLPROOF_BASE_URL` | `https://poolproof.ru` | Override API base URL (`https://` required except localhost) |
+| `POOLPROOF_TIMEOUT_MS` | `30000` | Request timeout in ms (clamped `5000–120000`; paid settlement uses at least `60000`) |
+
+---
+
+## Development & Tests
+
+```bash
+npm install
+npm test
+```
+
+Machine-readable endpoints:
+- OpenAPI 3.1: `https://poolproof.ru/openapi.json`
+- x402 discovery: `https://poolproof.ru/.well-known/x402`
+- `llms.txt`: `https://poolproof.ru/llms.txt`
+
+## License
+
+MIT

@@ -1,0 +1,46 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      evmPrivateKey:
+        type: string
+        title: Base Wallet Private Key (optional)
+        description: Optional dedicated Base EVM wallet private key (0x + 64 hex) for automatic x402 v2 USDC payments after the free tier (3 calls/hour/IP). Leave empty for free tier only.
+      paymentMode:
+        type: string
+        title: Payment Mode
+        description: "auto (free tier then x402), paid (always x402), or free (never pay)."
+        enum: ["auto", "paid", "free"]
+        default: auto
+      maxPriceUsdc:
+        type: string
+        title: Max Price per Call (USDC)
+        description: Safety cap per single paid call in USDC.
+        default: "0.025"
+      maxSessionUsdc:
+        type: string
+        title: Max Session Spend (USDC)
+        description: Cumulative safety cap per MCP session in USDC.
+        default: "0.50"
+  commandFunction: |-
+    (config) => {
+      const env = {
+        POOLPROOF_PAYMENT_MODE: config.paymentMode || "auto",
+        POOLPROOF_MAX_PRICE_USDC: config.maxPriceUsdc || "0.025",
+        POOLPROOF_MAX_SESSION_USDC: config.maxSessionUsdc || "0.50"
+      };
+      if (config.evmPrivateKey) {
+        env.POOLPROOF_EVM_PRIVATE_KEY = config.evmPrivateKey;
+      }
+      return {
+        command: "npx",
+        args: ["-y", "github:nojeans/poolproof-mcp"],
+        env
+      };
+    }
+  exampleConfig:
+    paymentMode: free
+    maxPriceUsdc: "0.025"
+    maxSessionUsdc: "0.50"
