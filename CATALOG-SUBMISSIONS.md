@@ -13,12 +13,12 @@ All copy-paste metadata for listing Poolproof (`https://poolproof.ru`, `https://
 
 ---
 
-## 1. Coinbase x402 Bazaar — LIVE (`16/16`)
-- Indexed via Coinbase CDP Facilitator across all 16 endpoints with x402 v2 Bazaar discovery schemas and per-endpoint tags.
+## 1. Coinbase x402 Bazaar — LIVE (`17/17`)
+- Indexed via Coinbase CDP Facilitator across all 17 endpoints (16 interactive JSON tools + `/v1/export/creators` bulk `.csv.gz` export) with x402 v2 Bazaar discovery schemas and per-endpoint tags.
 
 ## 2. Official MCP Registry (`registry.modelcontextprotocol.io`)
 - `server.json` is included in the repo root (`io.github.nojeans/poolproof-mcp`).
-- Prerequisite: publish `poolproof-mcp` to npm (`npm login && npm publish`).
+- `poolproof-mcp@1.0.0` is published on npm (`npx -y poolproof-mcp`).
 - Publish command (GitHub OAuth namespace `io.github.nojeans/*`):
   ```bash
   mcp-publisher login github
@@ -31,11 +31,11 @@ All copy-paste metadata for listing Poolproof (`https://poolproof.ru`, `https://
 - Connect GitHub repository `https://github.com/nojeans/poolproof-mcp` (or register remote Streamable HTTP URL `https://poolproof.ru/mcp`).
 
 ## 4. MCP Market / `mcp.so`
-- Submit `https://github.com/nojeans/poolproof-mcp` (stdio via `npx -y github:nojeans/poolproof-mcp`) and remote URL `https://poolproof.ru/mcp`.
+- Submit `https://github.com/nojeans/poolproof-mcp` (stdio via `npx -y poolproof-mcp`) and remote URL `https://poolproof.ru/mcp`.
 - Highlight: 16 tools, no API key required, free tier `3/h/IP`, seamless x402 Base USDC auto-pay.
 
 ## 5. PayAPI Market / Agentic Market (x402 directories)
 - Submit `https://poolproof.ru/.well-known/x402` and `https://poolproof.ru/openapi.json` (Base USDC, `eip155:8453`).
 - Key highlight categories:
   - Web & Agent Utilities: `/v1/read` (`$0.004`), `/v1/domain-intel` (`$0.004`), `/v1/http-check` (`$0.003`), `/v1/github-repo` (`$0.004`), `/v1/arxiv` (`$0.003`), `/v1/tg-channel` (`$0.004`).
-  - DeFi & Solana Intelligence: `/v1/deployer-batch` (`$0.015`, GET 50 / POST 100), `/v1/launches` (`$0.008`), `/v1/safety` (`$0.008`), `/v1/exit-cost` (`$0.010`), `/v1/stable` (`$0.010`), `/v1/known` (`$0.020`).
+  - DeFi & Solana Intelligence: `/v1/deployer-batch` (`$0.015`, GET 50 / POST 100), `/v1/export/creators` (`$0.250`, hourly `.csv.gz` bulk export of 772k+ deployers), `/v1/launches` (`$0.008`), `/v1/safety` (`$0.008`), `/v1/exit-cost` (`$0.010`), `/v1/stable` (`$0.010`), `/v1/known` (`$0.020`).

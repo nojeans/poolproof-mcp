@@ -12,16 +12,16 @@ Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **
 
 ### Option 1: One-line `stdio` MCP proxy (free tier + optional x402 auto-pay)
 
-From GitHub right now (no npm login needed):
-
-```bash
-npx -y github:nojeans/poolproof-mcp
-```
-
-Or once published on npm:
+From npm:
 
 ```bash
 npx -y poolproof-mcp
+```
+
+Or directly from GitHub:
+
+```bash
+npx -y github:nojeans/poolproof-mcp
 ```
 
 ### Option 2: Direct remote Streamable HTTP MCP (free tier only, zero install)
@@ -41,7 +41,7 @@ https://poolproof.ru/mcp
   "mcpServers": {
     "poolproof": {
       "command": "npx",
-      "args": ["-y", "github:nojeans/poolproof-mcp"],
+      "args": ["-y", "poolproof-mcp"],
       "env": {
         "POOLPROOF_PAYMENT_MODE": "auto",
         "POOLPROOF_MAX_PRICE_USDC": "0.025",
@@ -63,7 +63,7 @@ To enable seamless x402 v2 Base USDC auto-pay after the free tier limit, add a *
 ### Claude Code
 
 ```bash
-claude mcp add poolproof -- npx -y github:nojeans/poolproof-mcp
+claude mcp add poolproof -- npx -y poolproof-mcp
 ```
 
 Or direct HTTP:
@@ -101,6 +101,8 @@ claude mcp add --transport http poolproof https://poolproof.ru/mcp
 | `exit_cost` | `GET /v1/exit-cost` | `$0.010` | Real Solana exit cost at *your* size quoted against a live router |
 | `stable` | `GET /v1/stable` | `$0.010` | Stablecoin peg analysis: hard anchor vs soft peg (90d history + live dislocation) |
 | `known` | `GET /v1/known` | `$0.020` | 62 curated research notes feeds miss (dead bridges, ticker collisions, ended points) |
+
+> **Bulk export (REST/x402 only):** Poolproof also offers a 17th endpoint, `GET /v1/export/creators` (`$0.250` USDC), streaming an hourly `.csv.gz` snapshot of all 772k+ live-recorded pump.fun deployers (free JSON schema, SHA-256 manifest, and 20 sample rows at `GET /free/export/creators`). Because it is a ~40 MB binary download, it is not exposed as an MCP tool.
 
 ---
 

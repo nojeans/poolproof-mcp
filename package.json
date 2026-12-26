@@ -5,7 +5,7 @@
   "description": "MCP server for Poolproof — 16 machine-payable DeFi/Solana verification checks and open-web/domain utilities with seamless x402 Base USDC auto-pay",
   "type": "module",
   "bin": {
-    "poolproof-mcp": "./bin/poolproof-mcp.mjs"
+    "poolproof-mcp": "bin/poolproof-mcp.mjs"
   },
   "main": "./src/index.mjs",
   "exports": {

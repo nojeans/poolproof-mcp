@@ -36,7 +36,7 @@ startCommand:
       }
       return {
         command: "npx",
-        args: ["-y", "github:nojeans/poolproof-mcp"],
+        args: ["-y", "poolproof-mcp"],
         env
       };
     }
