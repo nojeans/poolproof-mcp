@@ -132,6 +132,10 @@ Machine-readable endpoints:
 - x402 discovery: `https://poolproof.ru/.well-known/x402`
 - `llms.txt`: `https://poolproof.ru/llms.txt`
 
+## Agent Skill (`SKILL.md`)
+
+A ready-to-use Agent Skill descriptor for Claude Code, Cursor, Codex, and skill marketplaces (such as Agensi.io) is included at [`skills/poolproof/SKILL.md`](skills/poolproof/SKILL.md).
+
 ## License
 
 MIT
