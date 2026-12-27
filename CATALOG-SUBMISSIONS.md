@@ -23,6 +23,12 @@ All live listings and submission statuses for Poolproof (`https://poolproof.ru`,
    - Stdio package: `https://glama.ai/mcp/servers/nojeans/poolproof-mcp` (license **A**, quality **A**, maintenance **B**)
    - Remote connector: `https://glama.ai/mcp/connectors/ru.poolproof/checks`
    - Note: Claiming/editing manually via "Add Server" requires account sign-up + Altcha CAPTCHA.
+4. **ERC-8004 On-Chain Identity (Base Mainnet) — LIVE (`agentId: 1242869`)**
+   - Registry (`IdentityRegistry` v2.0.0): `eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`
+   - Token / Agent URI & domain verification: `https://poolproof.ru/.well-known/agent-registration.json`
+   - Owner & verified `agentWallet`: `0x11Efa031D56316bD63720d172f9d5c1448e9a21F`
+   - Mint tx: `0xaa60021564d71fb098768186ee738cb08e366113cc7d876f0294b4c5862390d3` (block `75857289`)
+   - Explorer (`8004scan.io`): `https://www.8004scan.io/agents/base/1242869` (auto-indexed: `name: "Poolproof"`, `x402_supported: true`, `supported_protocols: ["MCP", "OASF", "Web"]`)
 
 ## Checked Catalogs — Status & Reason (Not Submitted at $0 Budget)
 

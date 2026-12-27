@@ -133,6 +133,7 @@ npm test
 Machine-readable endpoints:
 - OpenAPI 3.1: `https://poolproof.ru/openapi.json`
 - x402 discovery: `https://poolproof.ru/.well-known/x402`
+- ERC-8004 identity: `https://poolproof.ru/.well-known/agent-registration.json`
 - `llms.txt`: `https://poolproof.ru/llms.txt`
 
 ## Agent Skill (`SKILL.md`)
