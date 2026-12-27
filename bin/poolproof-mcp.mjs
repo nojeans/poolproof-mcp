@@ -12,7 +12,7 @@ if (args.includes("--version") || args.includes("-v")) {
 if (args.includes("--help") || args.includes("-h")) {
   process.stdout.write(
     `${PACKAGE_NAME} v${PACKAGE_VERSION} — MCP server for Poolproof (https://poolproof.ru)\n\n` +
-      "Exposes all 19 Poolproof DeFi/Solana/EVM checks and open-web/domain/developer utilities over stdio,\n" +
+      "Exposes all 23 Poolproof DeFi/Solana/EVM/market checks and open-web/domain/developer utilities over stdio,\n" +
       "with free tier first (3/h/IP) and seamless optional x402 v2 Base USDC auto-pay.\n\n" +
       "Environment variables:\n" +
       "  POOLPROOF_EVM_PRIVATE_KEY   Optional Base wallet private key (0x + 64 hex) for x402 auto-pay\n" +

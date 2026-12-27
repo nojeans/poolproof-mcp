@@ -174,7 +174,7 @@ export class PoolproofClient {
         return this._toolsCache;
       }
       process.stderr.write(
-        `[poolproof-mcp] Could not reach ${this.config.baseUrl}/mcp (${err.message}); using bundled 19-tool schema.\n`
+        `[poolproof-mcp] Could not reach ${this.config.baseUrl}/mcp (${err.message}); using bundled 23-tool schema.\n`
       );
       return FALLBACK_TOOLS;
     }

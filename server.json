@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nojeans/poolproof-mcp",
   "title": "Poolproof — DeFi Checks & Open-Web Utilities",
-  "description": "19 DeFi/Solana/EVM checks and open-web/dev utilities with free tier and x402 Base USDC auto-pay.",
+  "description": "23 DeFi/Solana/EVM/market and open-web/dev tools with free tier and x402 Base USDC auto-pay.",
   "websiteUrl": "https://poolproof.ru",
   "version": "1.0.0",
   "repository": {

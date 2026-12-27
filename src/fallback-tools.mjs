@@ -437,5 +437,121 @@ export const FALLBACK_TOOLS = [
       ],
       "additionalProperties": false
     }
+  },
+  {
+    "name": "hip3_rwa",
+    "description": "24/7 Hyperliquid HIP-3 RWA, equities, commodities, and pre-IPO market snapshot: OI, 24h volume, NYSE market-closed flag, cross-DEX funding/mark spreads, and funding spikes. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/hip3-rwa",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "coin": {
+          "type": "string",
+          "description": "Optional HIP-3 contract or base ticker filter (e.g. NVDA, XYZ100, xyz:IREN)."
+        },
+        "dex": {
+          "type": "string",
+          "description": "Optional HIP-3 deployer DEX prefix filter (e.g. xyz, io, para)."
+        },
+        "min_oi": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Minimum open interest in USD (default 0)."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Max rows returned (1-100, default 25)."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "perp_spreads",
+    "description": "Cross-exchange perpetual funding and price basis spreads across 6 perp venues (Hyperliquid, Lighter, Paradex, dYdX v4, Aster, Kraken Futures) with liquidity filters and breakeven hours. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/perp-spreads",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "coin": {
+          "type": "string",
+          "description": "Optional normalized base symbol filter (e.g. BTC, ETH, SOL)."
+        },
+        "venue": {
+          "type": "string",
+          "enum": [
+            "hyperliquid",
+            "lighter",
+            "paradex",
+            "dydx",
+            "aster",
+            "kraken"
+          ],
+          "description": "Optional perp venue filter matching either leg."
+        },
+        "min_apr": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Minimum absolute funding spread APR % (default 0)."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Max pairs returned (1-100, default 25)."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "hl_microstructure",
+    "description": "Live 1-minute Hyperliquid L2 orderbook microstructure (Top 12 perps: bid/ask spread, real $25k round-trip slippage, OBI5/OBI20, 10bp depth, CVD) plus Hyperliquid vs Coinbase spot basis. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.004 per call over x402 at /v1/hl-microstructure",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "coin": {
+          "type": "string",
+          "description": "Optional Top-12 Hyperliquid perp symbol (e.g. BTC, ETH, SOL, HYPE)."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "defi_liquidations",
+    "description": "Multi-chain DeFi liquidation volume and risk index across 35 lending markets and 19 chains (Aave V3/V4, Morpho Blue, Euler V2, Lista, Tydro, HyperLend; 24h and 7d windows). Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/defi-liquidations",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "window": {
+          "type": "string",
+          "enum": [
+            "24h",
+            "7d"
+          ],
+          "description": "Aggregation window: 24h (default) or 7d."
+        },
+        "chain": {
+          "type": "string",
+          "description": "Optional chain filter (e.g. base, arbitrum, katana, plasma, monad)."
+        },
+        "protocol": {
+          "type": "string",
+          "description": "Optional protocol or family filter (e.g. aave_v3, aave_v4, morpho, euler_v2, lista, tydro, hyperlend)."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Max chain/protocol rows returned (1-50, default 25)."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
   }
 ];

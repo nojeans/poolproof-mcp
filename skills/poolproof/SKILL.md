@@ -1,18 +1,18 @@
 ---
 name: poolproof
-description: Run 19 zero-key DeFi/Solana/EVM verification checks (pump.fun deployer history, batch wallet screening, Solana and Base/EVM token safety, live exit cost, stablecoin peg, yield pool safety, chain TVL vitality, curated research notes) and open-web/domain/developer/public-source utilities (URL/PDF to Markdown, DNS/RDAP/TLS/ASN dossier, HTTP redirect and security headers probe, GitHub repo intelligence, ArXiv papers, public Telegram previews, SEC EDGAR filings, npm/PyPI + OSV vulnerability audits) via Poolproof MCP or REST with a free tier and optional x402 Base USDC auto-pay. Use when verifying a token/deployer/pool/chain, reading public web pages or PDFs, auditing domains, HTTP endpoints, or npm/PyPI packages, or pulling GitHub/ArXiv/Telegram/SEC EDGAR data without API keys.
+description: Run 23 zero-key DeFi/Solana/EVM checks, live cross-venue market/risk feeds (Hyperliquid HIP-3 RWA/equities, 6-venue perp funding spreads, 1m L2 orderbook microstructure, multi-chain DeFi liquidations across 35 lending markets/19 chains, pump.fun creator history, batch wallets, token safety, exit cost, stablecoin pegs, pools, chain TVL) and open-web/domain/dev utilities (URL/PDF to Markdown, DNS/RDAP/TLS/ASN, HTTP probe, GitHub, ArXiv, Telegram, SEC EDGAR, npm/PyPI + OSV) via Poolproof MCP/REST with free tier and optional x402 Base USDC auto-pay.
 license: MIT
 compatibility: Requires Node.js >= 20 (npx -y poolproof-mcp) or HTTPS access to https://poolproof.ru
 metadata:
   author: nojeans
-  version: "1.1.0"
+  version: "1.2.0"
   homepage: https://poolproof.ru
   repository: https://github.com/nojeans/poolproof-mcp
 ---
 
 # Poolproof — DeFi/Solana Verification & Open-Web Utilities
 
-Poolproof provides **19 interactive MCP tools** (plus 1 REST-only bulk dataset export, 20 endpoints total) that return verifiable facts and structured `flags` — never ratings, scores, or investment advice.
+Poolproof provides **23 interactive MCP tools** (plus 1 REST-only bulk dataset export, 24 endpoints total) that return verifiable facts and structured `flags` — never ratings, scores, or investment advice.
 
 - **No accounts, no API keys, no monthly subscriptions.**
 - **Free tier:** `3 calls/hour/IP` (`6 calls/hour` per `/24` subnet), shared across `/free/*` and `/mcp`.
@@ -85,12 +85,22 @@ Before touching a Solana token:
 - Use `sec_filing` (`ticker` or `cik`, optional `form`, `limit`) for official SEC EDGAR filings (`10-K`, `10-Q`, `8-K`, Form 4, NT late-filing alerts, Item 4.02 restatements) and a compact Markdown digest.
 - Use `pkg_audit` (`ecosystem`, `name`, optional `version`) to audit npm or PyPI packages via official registries plus OSV.dev CVE/GHSA vulnerability advisories.
 
+### 5. Live Cross-Venue Market & DeFi Risk Feeds (Updated Every 30–120s)
+- Use `hip3_rwa` (optional `coin`, `dex`, `min_oi`, `limit`) for 24/7 Hyperliquid HIP-3 RWA, equities, commodities, and pre-IPO OI, NYSE market-closed status, and cross-DEX funding/mark spreads.
+- Use `perp_spreads` (optional `coin`, `venue`, `min_apr`, `limit`) for cross-exchange perp funding and price basis spreads across Hyperliquid, Lighter, Paradex, dYdX v4, Aster, and Kraken Futures.
+- Use `hl_microstructure` (optional `coin`) for 1-minute Hyperliquid L2 orderbook telemetry (Top 12: spread, $25k round-trip slippage, OBI5/OBI20, 10bp depth, CVD) plus Coinbase spot basis.
+- Use `defi_liquidations` (optional `window`: `24h|7d`, `chain`, `protocol`, `limit`) for aggregated liquidation counts, seized USD, bonus USD, and median gas USD across 35 lending markets and 19 chains (Aave V3/V4, Morpho Blue, Euler V2, Lista, Tydro, HyperLend).
+
 ---
 
-## Complete Tool Reference (19 MCP Tools)
+## Complete Tool Reference (23 MCP Tools)
 
 | MCP Tool | REST Endpoint | Required Args | Optional Args | Price (USDC) |
 |---|---|---|---|---:|
+| `hip3_rwa` | `GET /v1/hip3-rwa` | — | `coin`, `dex`, `min_oi`, `limit` | `$0.005` |
+| `perp_spreads` | `GET /v1/perp-spreads` | — | `coin`, `venue`, `min_apr`, `limit` | `$0.005` |
+| `hl_microstructure` | `GET /v1/hl-microstructure` | — | `coin` | `$0.004` |
+| `defi_liquidations` | `GET /v1/defi-liquidations` | — | `window`, `chain`, `protocol`, `limit` | `$0.005` |
 | `read` | `GET /v1/read` | `url` | `max_chars`, `include_links` | `$0.004` |
 | `domain_intel` | `GET /v1/domain-intel` | `domain` | — | `$0.004` |
 | `http_check` | `GET /v1/http-check` | `url` | — | `$0.003` |

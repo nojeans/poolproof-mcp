@@ -1,6 +1,6 @@
 # poolproof-mcp
 
-Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **19 machine-payable tools** combining DeFi/Solana/EVM verification checks (including a live pump.fun creator ledger covering 771k+ deployers and 3.3M+ launches, plus Base/EVM token security) with open-web, domain, developer, and public-source utilities for autonomous AI agents.
+Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **23 machine-payable tools** combining DeFi/Solana/EVM verification checks, live cross-venue market/risk feeds (Hyperliquid HIP-3 RWA/equities, 6-venue perp spreads, 1m L2 microstructure, multi-chain DeFi liquidations), and open-web, domain, developer, and public-source utilities for autonomous AI agents.
 
 **No accounts, no API keys, no monthly subscriptions.** Try any tool on the free tier (`3 calls/hour/IP`), or pass an optional Base USDC wallet key to let `poolproof-mcp` automatically settle `$0.003–$0.020` micro-payments over **x402 v2** when the free tier limit is reached.
 
@@ -74,7 +74,7 @@ claude mcp add --transport http poolproof https://poolproof.ru/mcp
 
 ---
 
-## All 19 Tools
+## All 23 Tools
 
 ### Open-Web, Domain, Developer & Public-Source Utilities
 
@@ -89,10 +89,14 @@ claude mcp add --transport http poolproof https://poolproof.ru/mcp
 | `sec_filing` | `GET /v1/sec-filing` | `$0.004` | Official SEC EDGAR company filings (`10-K`, `10-Q`, `8-K`, Form 4, NT, Item 4.02) by ticker or CIK |
 | `pkg_audit` | `GET /v1/pkg-audit` | `$0.003` | npm / PyPI package audit via official registries + OSV.dev CVE/GHSA advisories |
 
-### DeFi, Solana & EVM Verification Checks
+### DeFi, Market Feeds & Verification Checks
 
 | MCP Tool | HTTP Endpoint | Price (USDC) | Description |
 |---|---|---:|---|
+| `hip3_rwa` | `GET /v1/hip3-rwa` | `$0.005` | 24/7 Hyperliquid HIP-3 RWA, equities, commodities & pre-IPO (OI, NYSE status, cross-DEX spreads) |
+| `perp_spreads` | `GET /v1/perp-spreads` | `$0.005` | 6-venue perp funding & price basis spreads (HL, Lighter, Paradex, dYdX v4, Aster, Kraken) |
+| `hl_microstructure` | `GET /v1/hl-microstructure` | `$0.004` | 1m Hyperliquid L2 orderbook (Top 12: spread, $25k slippage, OBI, CVD) + Coinbase spot basis |
+| `defi_liquidations` | `GET /v1/defi-liquidations` | `$0.005` | Aggregated 24h/7d DeFi liquidations across 35 lending markets / 19 chains (no wallet addresses) |
 | `chain` | `GET /v1/chain` | `$0.003` | Chain vitality: TVL trend over 1y / 6m / 90d / 30d |
 | `pool` | `GET /v1/pool` | `$0.005` | Yield pool safety: underlying pegs, APY sustainability, emission dependence, exit depth |
 | `launch` | `GET /v1/launch` | `$0.005` | pump.fun creator history: launch count, graduation record, self-buy curve flag |
@@ -105,7 +109,7 @@ claude mcp add --transport http poolproof https://poolproof.ru/mcp
 | `stable` | `GET /v1/stable` | `$0.010` | Stablecoin peg analysis: hard anchor vs soft peg (90d history + live dislocation) |
 | `known` | `GET /v1/known` | `$0.020` | 62 curated research notes feeds miss (dead bridges, ticker collisions, ended points) |
 
-> **Bulk export (REST/x402 only):** Poolproof also offers a 20th endpoint, `GET /v1/export/creators` (`$0.250` USDC), streaming an hourly `.csv.gz` snapshot of all 772k+ live-recorded pump.fun deployers (free JSON schema, SHA-256 manifest, and 20 sample rows at `GET /free/export/creators`). Because it is a ~40 MB binary download, it is not exposed as an MCP tool.
+> **Bulk export (REST/x402 only):** Poolproof also offers a 24th endpoint, `GET /v1/export/creators` (`$0.250` USDC), streaming an hourly `.csv.gz` snapshot of all 772k+ live-recorded pump.fun deployers (free JSON schema, SHA-256 manifest, and 20 sample rows at `GET /free/export/creators`). Because it is a ~40 MB binary download, it is not exposed as an MCP tool.
 
 ---
 

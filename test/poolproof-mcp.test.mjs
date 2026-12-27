@@ -398,10 +398,10 @@ test("manifests: server.json description <= 100 chars", async () => {
   assert.ok(sj.description.length <= 100, `description too long: ${sj.description.length}`);
 });
 
-test("fallback tools: includes all 19 tools and validates sec_filing ticker/cik before paying", async () => {
-  assert.equal(FALLBACK_TOOLS.length, 19);
+test("fallback tools: includes all 23 tools and validates sec_filing ticker/cik before paying", async () => {
+  assert.equal(FALLBACK_TOOLS.length, 23);
   const names = new Set(FALLBACK_TOOLS.map((t) => t.name));
-  for (const expected of ["sec_filing", "pkg_audit", "evm_token"]) {
+  for (const expected of ["sec_filing", "pkg_audit", "evm_token", "hip3_rwa", "perp_spreads", "hl_microstructure", "defi_liquidations"]) {
     assert.ok(names.has(expected), `missing fallback tool: ${expected}`);
   }
   const client = new PoolproofClient(

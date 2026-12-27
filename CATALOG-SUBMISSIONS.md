@@ -5,16 +5,16 @@ All live listings and submission statuses for Poolproof (`https://poolproof.ru`,
 - **Name:** `Poolproof` / `poolproof-mcp`
 - **npm Package:** `https://www.npmjs.com/package/poolproof-mcp` (`npx -y poolproof-mcp`, `1.0.0`)
 - **Repository:** `https://github.com/nojeans/poolproof-mcp` (12 discovery topics added)
-- **Remote MCP (Streamable HTTP):** `https://poolproof.ru/mcp` (`19` interactive JSON tools)
-- **OpenAPI 3.1 (`1.4.0`):** `https://poolproof.ru/openapi.json` (`20` endpoints)
-- **x402 Discovery:** `https://poolproof.ru/.well-known/x402` (`20` endpoints, Base USDC `eip155:8453`)
+- **Remote MCP (Streamable HTTP):** `https://poolproof.ru/mcp` (`23` interactive JSON tools)
+- **OpenAPI 3.1 (`1.5.0`):** `https://poolproof.ru/openapi.json` (`24` endpoints)
+- **x402 Discovery:** `https://poolproof.ru/.well-known/x402` (`24` endpoints, Base USDC `eip155:8453`)
 
 ---
 
 ## Live / Auto-Indexed Catalogs ($0)
 
-1. **Coinbase x402 Bazaar — LIVE (`20/20`)**
-   - Indexed via Coinbase CDP Facilitator across all 20 endpoints (19 interactive JSON tools `$0.003–$0.020` + `/v1/export/creators` `$0.250` hourly `.csv.gz` export of 772k+ deployers).
+1. **Coinbase x402 Bazaar — LIVE (`24/24`)**
+   - Indexed via Coinbase CDP Facilitator across all 24 endpoints (23 interactive JSON tools `$0.003–$0.020` + `/v1/export/creators` `$0.250` hourly `.csv.gz` export of 772k+ deployers).
 2. **Official MCP Registry (`registry.modelcontextprotocol.io`) — LIVE (`2` entries)**
    - `io.github.nojeans/poolproof-mcp@1.0.0` (`status: "active"`, published via GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml`).
    - Verify: `https://registry.modelcontextprotocol.io/v0/servers?search=poolproof-mcp`

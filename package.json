@@ -2,7 +2,7 @@
   "name": "poolproof-mcp",
   "version": "1.0.0",
   "mcpName": "io.github.nojeans/poolproof-mcp",
-  "description": "MCP server for Poolproof — 19 machine-payable DeFi/Solana/EVM verification checks and open-web/domain/developer utilities with seamless x402 Base USDC auto-pay",
+  "description": "MCP server for Poolproof — 23 machine-payable DeFi/Solana/EVM/market-feed checks and open-web/domain/developer utilities with seamless x402 Base USDC auto-pay",
   "type": "module",
   "bin": {
     "poolproof-mcp": "bin/poolproof-mcp.mjs"
@@ -57,7 +57,13 @@
     "edgar",
     "npm",
     "pypi",
-    "cve"
+    "cve",
+    "hyperliquid",
+    "rwa",
+    "perps",
+    "funding",
+    "orderbook",
+    "liquidations"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
