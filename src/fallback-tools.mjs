@@ -349,5 +349,93 @@ export const FALLBACK_TOOLS = [
       ],
       "additionalProperties": false
     }
+  },
+  {
+    "name": "sec_filing",
+    "description": "Official SEC EDGAR company filings lookup (10-K, 10-Q, 8-K, Form 4, NT late-filing alerts, Item 4.02 restatements) by ticker or CIK returning structured JSON plus a compact Markdown digest. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.004 per call over x402 at /v1/sec-filing",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "description": "US stock ticker (e.g. AAPL). Provide either ticker or cik."
+        },
+        "cik": {
+          "type": "string",
+          "description": "SEC CIK (1-10 digits). Provide either ticker or cik."
+        },
+        "form": {
+          "type": "string",
+          "description": "Optional comma-separated form filter (e.g. 10-K,10-Q,8-K,4)."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25,
+          "description": "Max filings to return (1-25, default 10)."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pkg_audit",
+    "description": "Audit any npm or PyPI package via official registries and OSV.dev vulnerability database: license, version freshness, deprecation/yanked status, weekly npm downloads, maintainer count, and CVE/GHSA advisories. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.003 per call over x402 at /v1/pkg-audit",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ecosystem": {
+          "type": "string",
+          "enum": [
+            "npm",
+            "pypi"
+          ],
+          "description": "Package registry ecosystem: npm or pypi."
+        },
+        "name": {
+          "type": "string",
+          "description": "Package name (scoped npm names supported, e.g. @modelcontextprotocol/sdk)."
+        },
+        "version": {
+          "type": "string",
+          "description": "Optional exact version to audit (defaults to latest)."
+        }
+      },
+      "required": [
+        "ecosystem",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "evm_token",
+    "description": "EVM token safety and DEX liquidity check (Base, Ethereum, Arbitrum, Optimism, Polygon, BSC) fusing GoPlus contract security (honeypot, taxes, mintable, proxy, holders) with DexScreener liquidity pairs. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/evm-token",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "EVM ERC-20 token contract address (0x + 40 hex chars)."
+        },
+        "chain": {
+          "type": "string",
+          "enum": [
+            "base",
+            "ethereum",
+            "arbitrum",
+            "optimism",
+            "polygon",
+            "bsc"
+          ],
+          "description": "EVM network (default base)."
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "additionalProperties": false
+    }
   }
 ];

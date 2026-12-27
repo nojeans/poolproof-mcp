@@ -8,6 +8,7 @@ import { verifyTypedData } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 
 import { PoolproofClient, fetchBounded } from "../src/client.mjs";
+import { FALLBACK_TOOLS } from "../src/fallback-tools.mjs";
 import {
   BASE_CAIP2,
   BASE_CHAIN_ID,
@@ -395,6 +396,27 @@ test("manifests: server.json description <= 100 chars", async () => {
   const fs = await import("node:fs");
   const sj = JSON.parse(fs.readFileSync(path.resolve(__dirname, "..", "server.json"), "utf8"));
   assert.ok(sj.description.length <= 100, `description too long: ${sj.description.length}`);
+});
+
+test("fallback tools: includes all 19 tools and validates sec_filing ticker/cik before paying", async () => {
+  assert.equal(FALLBACK_TOOLS.length, 19);
+  const names = new Set(FALLBACK_TOOLS.map((t) => t.name));
+  for (const expected of ["sec_filing", "pkg_audit", "evm_token"]) {
+    assert.ok(names.has(expected), `missing fallback tool: ${expected}`);
+  }
+  const client = new PoolproofClient(
+    loadConfig({
+      POOLPROOF_BASE_URL: "http://127.0.0.1:1",
+      POOLPROOF_PAYMENT_MODE: "auto",
+      POOLPROOF_EVM_PRIVATE_KEY: TEST_PRIVATE_KEY,
+      POOLPROOF_ALLOWED_PAY_TO: TEST_RECIPIENT,
+      POOLPROOF_TIMEOUT_MS: "5000",
+    })
+  );
+  const res = await client.callTool("sec_filing", {});
+  assert.equal(res.isError, true);
+  assert.match(res.content[0].text, /requires either 'ticker' or 'cik'/);
+  assert.equal(client.spendGuard.snapshot().spentAtomic, 0n);
 });
 
 test("client: fetchBounded rejects redirects and oversized bodies", async () => {

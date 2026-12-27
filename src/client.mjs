@@ -31,6 +31,13 @@ function validateArgsAgainstSchema(name, args, schema) {
       return "Tool 'arxiv' requires either 'id' or 'q'";
     }
   }
+  if (name === "sec_filing") {
+    const hasTicker = args.ticker !== undefined && args.ticker !== null && String(args.ticker).trim() !== "";
+    const hasCik = args.cik !== undefined && args.cik !== null && String(args.cik).trim() !== "";
+    if (!hasTicker && !hasCik) {
+      return "Tool 'sec_filing' requires either 'ticker' or 'cik'";
+    }
+  }
 
   for (const [k, v] of Object.entries(args)) {
     if (v === undefined || v === null) continue;
@@ -167,7 +174,7 @@ export class PoolproofClient {
         return this._toolsCache;
       }
       process.stderr.write(
-        `[poolproof-mcp] Could not reach ${this.config.baseUrl}/mcp (${err.message}); using bundled 16-tool schema.\n`
+        `[poolproof-mcp] Could not reach ${this.config.baseUrl}/mcp (${err.message}); using bundled 19-tool schema.\n`
       );
       return FALLBACK_TOOLS;
     }

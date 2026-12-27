@@ -1,6 +1,6 @@
 # poolproof-mcp
 
-Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **16 machine-payable tools** combining DeFi/Solana verification checks (including a live pump.fun creator ledger covering 771k+ deployers and 3.3M+ launches) with open-web, domain, and public-source utilities for autonomous AI agents.
+Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **19 machine-payable tools** combining DeFi/Solana/EVM verification checks (including a live pump.fun creator ledger covering 771k+ deployers and 3.3M+ launches, plus Base/EVM token security) with open-web, domain, developer, and public-source utilities for autonomous AI agents.
 
 **No accounts, no API keys, no monthly subscriptions.** Try any tool on the free tier (`3 calls/hour/IP`), or pass an optional Base USDC wallet key to let `poolproof-mcp` automatically settle `$0.003–$0.020` micro-payments over **x402 v2** when the free tier limit is reached.
 
@@ -74,9 +74,9 @@ claude mcp add --transport http poolproof https://poolproof.ru/mcp
 
 ---
 
-## All 16 Tools
+## All 19 Tools
 
-### Open-Web, Domain & Public-Source Utilities
+### Open-Web, Domain, Developer & Public-Source Utilities
 
 | MCP Tool | HTTP Endpoint | Price (USDC) | Description |
 |---|---|---:|---|
@@ -86,8 +86,10 @@ claude mcp add --transport http poolproof https://poolproof.ru/mcp
 | `github_repo` | `GET /v1/github-repo` | `$0.004` | GitHub REST API metadata, license, latest releases, and README excerpt |
 | `arxiv` | `GET /v1/arxiv` | `$0.003` | ArXiv Atom API paper lookup by ID or keyword search → JSON + Markdown digest |
 | `tg_channel` | `GET /v1/tg-channel` | `$0.004` | Public Telegram channel info and newest posts (`t.me/s/` with `?before=` cursor) |
+| `sec_filing` | `GET /v1/sec-filing` | `$0.004` | Official SEC EDGAR company filings (`10-K`, `10-Q`, `8-K`, Form 4, NT, Item 4.02) by ticker or CIK |
+| `pkg_audit` | `GET /v1/pkg-audit` | `$0.003` | npm / PyPI package audit via official registries + OSV.dev CVE/GHSA advisories |
 
-### DeFi & Solana Verification Checks
+### DeFi, Solana & EVM Verification Checks
 
 | MCP Tool | HTTP Endpoint | Price (USDC) | Description |
 |---|---|---:|---|
@@ -98,11 +100,12 @@ claude mcp add --transport http poolproof https://poolproof.ru/mcp
 | `safety` | `GET /v1/safety` | `$0.008` | Solana token safety: mint/freeze authority, concentration, Token-2022 + deployer record |
 | `deployer` | `GET /v1/deployer` | `$0.008` | Full recorded launch history of a Solana wallet (771k+ deployers since 2026-08-10) |
 | `deployer_batch` | `GET/POST /v1/deployer-batch` | `$0.015` | Batch check up to 50 wallets (`GET`) or 100 wallets (`POST` JSON) in one call |
+| `evm_token` | `GET /v1/evm-token` | `$0.005` | EVM token safety & DEX liquidity (Base, Ethereum, Arbitrum, Optimism, Polygon, BSC) |
 | `exit_cost` | `GET /v1/exit-cost` | `$0.010` | Real Solana exit cost at *your* size quoted against a live router |
 | `stable` | `GET /v1/stable` | `$0.010` | Stablecoin peg analysis: hard anchor vs soft peg (90d history + live dislocation) |
 | `known` | `GET /v1/known` | `$0.020` | 62 curated research notes feeds miss (dead bridges, ticker collisions, ended points) |
 
-> **Bulk export (REST/x402 only):** Poolproof also offers a 17th endpoint, `GET /v1/export/creators` (`$0.250` USDC), streaming an hourly `.csv.gz` snapshot of all 772k+ live-recorded pump.fun deployers (free JSON schema, SHA-256 manifest, and 20 sample rows at `GET /free/export/creators`). Because it is a ~40 MB binary download, it is not exposed as an MCP tool.
+> **Bulk export (REST/x402 only):** Poolproof also offers a 20th endpoint, `GET /v1/export/creators` (`$0.250` USDC), streaming an hourly `.csv.gz` snapshot of all 772k+ live-recorded pump.fun deployers (free JSON schema, SHA-256 manifest, and 20 sample rows at `GET /free/export/creators`). Because it is a ~40 MB binary download, it is not exposed as an MCP tool.
 
 ---
 

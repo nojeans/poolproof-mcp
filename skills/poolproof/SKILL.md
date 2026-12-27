@@ -1,18 +1,18 @@
 ---
 name: poolproof
-description: Run 16 zero-key DeFi/Solana verification checks (pump.fun deployer history, batch wallet screening, token safety, live router exit cost, stablecoin peg, yield pool safety, chain TVL vitality, curated research notes) and open-web/domain/public-source utilities (URL/PDF to Markdown, DNS/RDAP/TLS/ASN dossier, HTTP redirect and security headers probe, GitHub repo intelligence, ArXiv papers, public Telegram previews) via Poolproof MCP or REST with a free tier and optional x402 Base USDC auto-pay. Use when verifying a token/deployer/pool/chain, reading public web pages or PDFs, auditing domains or HTTP endpoints, or pulling GitHub/ArXiv/Telegram data without API keys.
+description: Run 19 zero-key DeFi/Solana/EVM verification checks (pump.fun deployer history, batch wallet screening, Solana and Base/EVM token safety, live exit cost, stablecoin peg, yield pool safety, chain TVL vitality, curated research notes) and open-web/domain/developer/public-source utilities (URL/PDF to Markdown, DNS/RDAP/TLS/ASN dossier, HTTP redirect and security headers probe, GitHub repo intelligence, ArXiv papers, public Telegram previews, SEC EDGAR filings, npm/PyPI + OSV vulnerability audits) via Poolproof MCP or REST with a free tier and optional x402 Base USDC auto-pay. Use when verifying a token/deployer/pool/chain, reading public web pages or PDFs, auditing domains, HTTP endpoints, or npm/PyPI packages, or pulling GitHub/ArXiv/Telegram/SEC EDGAR data without API keys.
 license: MIT
 compatibility: Requires Node.js >= 20 (npx -y poolproof-mcp) or HTTPS access to https://poolproof.ru
 metadata:
   author: nojeans
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://poolproof.ru
   repository: https://github.com/nojeans/poolproof-mcp
 ---
 
 # Poolproof — DeFi/Solana Verification & Open-Web Utilities
 
-Poolproof provides **16 interactive MCP tools** (plus 1 REST-only bulk dataset export) that return verifiable facts and structured `flags` — never ratings, scores, or investment advice.
+Poolproof provides **19 interactive MCP tools** (plus 1 REST-only bulk dataset export, 20 endpoints total) that return verifiable facts and structured `flags` — never ratings, scores, or investment advice.
 
 - **No accounts, no API keys, no monthly subscriptions.**
 - **Free tier:** `3 calls/hour/IP` (`6 calls/hour` per `/24` subnet), shared across `/free/*` and `/mcp`.
@@ -73,18 +73,21 @@ Before touching a Solana token:
 2. Call `stable` (`asset` symbol or CoinGecko id) to distinguish a hard $1 redemption anchor from a structurally soft peg using 90 days of history.
 3. Call `chain` (`chain` name as DefiLlama spells it) to check 1y/6m/90d/30d TVL trends and separate quiet ecosystems from abandoned ones.
 4. Call `known` (`q`) to check for non-feed risks (shut-down bridges, stale data, ticker collisions).
+5. For ERC-20 tokens on Base, Ethereum, Arbitrum, Optimism, Polygon, or BSC, call `evm_token` (`address`, optional `chain`) to fuse GoPlus contract security flags (honeypot, taxes, mintable, proxy, holders) with DexScreener liquidity pairs.
 
-### 4. Open-Web, Domain & Public-Source Research (No API Keys)
+### 4. Open-Web, Domain, Developer & Public-Source Research (No API Keys)
 - Use `read` (`url`, optional `max_chars`, `include_links`) to convert open web pages or PDFs (up to 5 MB / 50 pages) into clean Markdown and metadata.
 - Use `domain_intel` (`domain`) for DNS (`A/AAAA/CNAME/MX/NS/TXT/CAA/SOA`), SPF/DMARC, IANA RDAP registration/expiry/registrar, TLS certificate audit, and Team Cymru IP/ASN lookup in one call.
 - Use `http_check` (`url`) for status, manual redirect chain (per-hop latency/IP/status), TLS summary, security headers (`HSTS/CSP/XCTO/XFO/Referrer-Policy`), and passive tech/meta/robots signals.
 - Use `github_repo` (`repo`, optional `include_readme`, `max_readme_chars`) for metadata, topics, SPDX license, latest releases, and README excerpt via the official GitHub REST API.
 - Use `arxiv` (`id` or `q`, optional `limit`, `sort`) for structured paper metadata and a compact Markdown digest via the official ArXiv Atom API.
 - Use `tg_channel` (`channel`, optional `limit`, `before`) for public channel metadata and newest posts from open `t.me/s/` previews.
+- Use `sec_filing` (`ticker` or `cik`, optional `form`, `limit`) for official SEC EDGAR filings (`10-K`, `10-Q`, `8-K`, Form 4, NT late-filing alerts, Item 4.02 restatements) and a compact Markdown digest.
+- Use `pkg_audit` (`ecosystem`, `name`, optional `version`) to audit npm or PyPI packages via official registries plus OSV.dev CVE/GHSA vulnerability advisories.
 
 ---
 
-## Complete Tool Reference (16 MCP Tools)
+## Complete Tool Reference (19 MCP Tools)
 
 | MCP Tool | REST Endpoint | Required Args | Optional Args | Price (USDC) |
 |---|---|---|---|---:|
@@ -94,12 +97,15 @@ Before touching a Solana token:
 | `github_repo` | `GET /v1/github-repo` | `repo` | `include_readme`, `max_readme_chars` | `$0.004` |
 | `arxiv` | `GET /v1/arxiv` | `id` or `q` | `limit`, `sort` | `$0.003` |
 | `tg_channel` | `GET /v1/tg-channel` | `channel` | `limit`, `before` | `$0.004` |
+| `sec_filing` | `GET /v1/sec-filing` | `ticker` or `cik` | `form`, `limit` | `$0.004` |
+| `pkg_audit` | `GET /v1/pkg-audit` | `ecosystem`, `name` | `version` | `$0.003` |
 | `chain` | `GET /v1/chain` | `chain` | — | `$0.003` |
 | `pool` | `GET /v1/pool` | `pool` | — | `$0.005` |
 | `launch` | `GET /v1/launch` | `mint` | — | `$0.005` |
 | `launches` | `GET /v1/launches` | — | `since`, `limit`, `only` | `$0.008` |
 | `safety` | `GET /v1/safety` | `mint` | — | `$0.008` |
 | `deployer` | `GET /v1/deployer` | `wallet` | — | `$0.008` |
+| `evm_token` | `GET /v1/evm-token` | `address` | `chain` | `$0.005` |
 | `exit_cost` | `GET /v1/exit-cost` | `mint`, `size` | — | `$0.010` |
 | `stable` | `GET /v1/stable` | `asset` | — | `$0.010` |
 | `deployer_batch` | `GET/POST /v1/deployer-batch` | `wallets` | — | `$0.015` |
