@@ -14,6 +14,7 @@
   "files": [
     "bin",
     "src",
+    "skills",
     "README.md",
     "LICENSE",
     "server.json",
@@ -63,7 +64,17 @@
     "perps",
     "funding",
     "orderbook",
-    "liquidations"
+    "liquidations",
+    "claude",
+    "cursor",
+    "erc-8004",
+    "a2a",
+    "pumpfun",
+    "token-safety",
+    "web-reader",
+    "llms-txt",
+    "security-headers",
+    "stablecoin"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

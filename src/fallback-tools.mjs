@@ -1,3 +1,4 @@
+// Bundled offline fallback schemas synchronized with https://poolproof.ru/mcp (23 tools).
 export const FALLBACK_TOOLS = [
   {
     "name": "pool",
@@ -14,6 +15,12 @@ export const FALLBACK_TOOLS = [
         "pool"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -36,6 +43,12 @@ export const FALLBACK_TOOLS = [
         "size"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -53,6 +66,12 @@ export const FALLBACK_TOOLS = [
         "chain"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -70,6 +89,12 @@ export const FALLBACK_TOOLS = [
         "mint"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -102,6 +127,12 @@ export const FALLBACK_TOOLS = [
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -119,6 +150,12 @@ export const FALLBACK_TOOLS = [
         "q"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -136,6 +173,12 @@ export const FALLBACK_TOOLS = [
         "asset"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -153,6 +196,12 @@ export const FALLBACK_TOOLS = [
         "mint"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -170,6 +219,12 @@ export const FALLBACK_TOOLS = [
         "wallet"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -197,6 +252,12 @@ export const FALLBACK_TOOLS = [
         "url"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -214,6 +275,12 @@ export const FALLBACK_TOOLS = [
         "domain"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -231,6 +298,12 @@ export const FALLBACK_TOOLS = [
         "url"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -258,6 +331,12 @@ export const FALLBACK_TOOLS = [
         "repo"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -292,6 +371,12 @@ export const FALLBACK_TOOLS = [
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -319,11 +404,17 @@ export const FALLBACK_TOOLS = [
         "channel"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
     "name": "deployer_batch",
-    "description": "Batch Solana deployer reputation lookup from our live recording (771k+ wallets, 3.3M+ launches): GET up to 50 comma-separated wallets or POST JSON {wallets:[...]} up to 100 wallets in one call. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.015 per call over x402 at /v1/deployer-batch",
+    "description": "Batch Solana deployer reputation lookup from our live recording (772k+ wallets, 3.3M+ launches): GET up to 50 comma-separated wallets or POST JSON {wallets:[...]} up to 100 wallets in one call. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.015 per call over x402 at /v1/deployer-batch",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -348,6 +439,12 @@ export const FALLBACK_TOOLS = [
         "wallets"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -377,6 +474,12 @@ export const FALLBACK_TOOLS = [
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -407,6 +510,12 @@ export const FALLBACK_TOOLS = [
         "name"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -436,6 +545,12 @@ export const FALLBACK_TOOLS = [
         "address"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -466,6 +581,12 @@ export const FALLBACK_TOOLS = [
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -531,6 +652,12 @@ export const FALLBACK_TOOLS = [
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -546,6 +673,12 @@ export const FALLBACK_TOOLS = [
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   {
@@ -579,6 +712,12 @@ export const FALLBACK_TOOLS = [
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   }
 ];

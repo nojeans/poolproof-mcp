@@ -49,6 +49,52 @@ function validateArgsAgainstSchema(name, args, schema) {
     }
     const spec = props[k];
     if (!spec) continue;
+    if (Array.isArray(spec.anyOf) && spec.anyOf.length > 0) {
+      const okAny = spec.anyOf.some((branch) => {
+        if (!isPlainObject(branch)) return false;
+        if (branch.type === "string") {
+          return typeof v === "string" && v.trim() !== "";
+        }
+        if (branch.type === "array") {
+          if (!Array.isArray(v)) return false;
+          if (typeof branch.minItems === "number" && v.length < branch.minItems) return false;
+          if (typeof branch.maxItems === "number" && v.length > branch.maxItems) return false;
+          if (branch.items?.type === "string" && v.some((x) => typeof x !== "string" || x.trim() === "")) {
+            return false;
+          }
+          return true;
+        }
+        if (branch.type === "integer") {
+          return typeof v === "number" && Number.isInteger(v);
+        }
+        if (branch.type === "number") {
+          return typeof v === "number" && Number.isFinite(v);
+        }
+        if (branch.type === "boolean") {
+          return typeof v === "boolean";
+        }
+        return false;
+      });
+      if (!okAny) {
+        return `Argument '${k}' does not match expected format for tool '${name}'`;
+      }
+      continue;
+    }
+    if (spec.type === "array") {
+      if (!Array.isArray(v)) {
+        return `Argument '${k}' must be an array`;
+      }
+      if (typeof spec.minItems === "number" && v.length < spec.minItems) {
+        return `Argument '${k}' must have at least ${spec.minItems} item(s)`;
+      }
+      if (typeof spec.maxItems === "number" && v.length > spec.maxItems) {
+        return `Argument '${k}' must have at most ${spec.maxItems} item(s)`;
+      }
+      if (spec.items?.type === "string" && v.some((x) => typeof x !== "string")) {
+        return `Argument '${k}' items must be strings`;
+      }
+      continue;
+    }
     if (spec.type === "string" && typeof v !== "string") {
       return `Argument '${k}' must be a string`;
     }
@@ -60,6 +106,12 @@ function validateArgsAgainstSchema(name, args, schema) {
     }
     if (spec.type === "number" && (typeof v !== "number" || !Number.isFinite(v))) {
       return `Argument '${k}' must be a finite number`;
+    }
+    if ((spec.type === "integer" || spec.type === "number") && typeof spec.minimum === "number" && v < spec.minimum) {
+      return `Argument '${k}' must be >= ${spec.minimum}`;
+    }
+    if ((spec.type === "integer" || spec.type === "number") && typeof spec.maximum === "number" && v > spec.maximum) {
+      return `Argument '${k}' must be <= ${spec.maximum}`;
     }
     if (Array.isArray(spec.enum) && !spec.enum.includes(v)) {
       return `Argument '${k}' must be one of: ${spec.enum.join(", ")}`;
@@ -404,13 +456,25 @@ export class PoolproofClient {
 
     // Step 6: reconcile spend reservation and return structured tool result.
     if (retry.res.status !== 200) {
-      reservation.release();
       let detail = retry.text.slice(0, 300);
+      let errJson = null;
       try {
-        const errJson = JSON.parse(retry.text);
+        errJson = JSON.parse(retry.text);
         if (errJson?.error) detail = String(errJson.error).slice(0, 240);
       } catch {
         // Keep truncated raw text.
+      }
+      const errDetailStr = String(errJson?.detail || "");
+      const definitelyNotSettled =
+        retry.res.status < 500 ||
+        errJson?.payment_settled === false ||
+        errDetailStr.includes("was not consumed");
+      if (definitelyNotSettled) {
+        reservation.release();
+      } else {
+        // Ambiguous 5xx: authorization was already transmitted, keep budget reserved.
+        reservation.commit();
+        detail += " (settlement status unknown; session budget remains reserved for safety)";
       }
       return {
         content: [

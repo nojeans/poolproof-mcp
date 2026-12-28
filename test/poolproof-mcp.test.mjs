@@ -498,3 +498,75 @@ test("stdio bin: initialize + tools/list work cleanly against mock server (no st
     srv.close();
   }
 });
+
+test("client: validates deployer_batch anyOf schema before calling or paying", async () => {
+  const client = new PoolproofClient(
+    loadConfig({
+      POOLPROOF_BASE_URL: "http://127.0.0.1:1",
+      POOLPROOF_PAYMENT_MODE: "auto",
+      POOLPROOF_EVM_PRIVATE_KEY: TEST_PRIVATE_KEY,
+      POOLPROOF_ALLOWED_PAY_TO: TEST_RECIPIENT,
+      POOLPROOF_TIMEOUT_MS: "5000",
+    })
+  );
+  const badNum = await client.callTool("deployer_batch", { wallets: 12345 });
+  assert.equal(badNum.isError, true);
+  assert.match(badNum.content[0].text, /does not match expected format/);
+  const emptyArr = await client.callTool("deployer_batch", { wallets: [] });
+  assert.equal(emptyArr.isError, true);
+  assert.match(emptyArr.content[0].text, /does not match expected format/);
+  const badElem = await client.callTool("deployer_batch", { wallets: ["abc", 42] });
+  assert.equal(badElem.isError, true);
+  assert.match(badElem.content[0].text, /does not match expected format/);
+  assert.equal(client.spendGuard.snapshot().spentAtomic, 0n);
+});
+
+test("client: 503 with payment_settled:false releases SpendGuard; unknown 503 commits it", async () => {
+  let mode = "unsettled";
+  const { srv, url } = await startMockServer(async (req, res) => {
+    if (req.url.startsWith("/v1/chain")) {
+      if (!req.headers["payment-signature"]) {
+        const pr = makePr("3000");
+        res.writeHead(402, {
+          "Content-Type": "application/json",
+          "PAYMENT-REQUIRED": Buffer.from(JSON.stringify(pr)).toString("base64"),
+        });
+        res.end(JSON.stringify(pr));
+        return;
+      }
+      res.writeHead(503, { "Content-Type": "application/json" });
+      if (mode === "unsettled") {
+        res.end(JSON.stringify({ ok: false, error: "upstream check failed", payment_settled: false }));
+      } else {
+        res.end(JSON.stringify({ error: "payment settlement status unknown" }));
+      }
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+
+  try {
+    const client = new PoolproofClient(
+      loadConfig({
+        POOLPROOF_BASE_URL: url,
+        POOLPROOF_PAYMENT_MODE: "paid",
+        POOLPROOF_EVM_PRIVATE_KEY: TEST_PRIVATE_KEY,
+        POOLPROOF_ALLOWED_PAY_TO: TEST_RECIPIENT,
+      })
+    );
+    const r1 = await client.callTool("chain", { chain: "Base" });
+    assert.equal(r1.isError, true);
+    assert.equal(client.spendGuard.snapshot().spentAtomic, 0n);
+    assert.equal(client.spendGuard.snapshot().inFlightAtomic, 0n);
+
+    mode = "unknown";
+    const r2 = await client.callTool("chain", { chain: "Base" });
+    assert.equal(r2.isError, true);
+    assert.match(r2.content[0].text, /settlement status unknown/);
+    assert.equal(client.spendGuard.snapshot().spentAtomic, 3000n);
+    assert.equal(client.spendGuard.snapshot().inFlightAtomic, 0n);
+  } finally {
+    srv.close();
+  }
+});
