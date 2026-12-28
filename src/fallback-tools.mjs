@@ -18,7 +18,7 @@ export const FALLBACK_TOOLS = [
   },
   {
     "name": "exit_cost",
-    "description": "Real cost of exiting a Solana position AT YOUR SIZE — live route, not theoretical slippage. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.010 per call over x402 at /v1/exit-cost",
+    "description": "Real cost of exiting a Solana position AT YOUR SIZE â live route, not theoretical slippage. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.010 per call over x402 at /v1/exit-cost",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -28,7 +28,7 @@ export const FALLBACK_TOOLS = [
         },
         "size": {
           "type": "number",
-          "description": "Position size in whole tokens — the quote is for YOUR size"
+          "description": "Position size in whole tokens â the quote is for YOUR size"
         }
       },
       "required": [
@@ -140,7 +140,7 @@ export const FALLBACK_TOOLS = [
   },
   {
     "name": "safety",
-    "description": "Is this Solana token safe to touch: mint and freeze authority status, top-holder concentration, Token-2022 transfer risks, and the deployer's full launch record from our own recording. Flags MINT_AUTHORITY_LIVE, FREEZE_AUTHORITY_LIVE, CONCENTRATED, TOKEN_2022, SERIAL_DEPLOYER, DEPLOYER_NEVER_GRADUATED. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.008 per call over x402 at /v1/safety",
+    "description": "Is this Solana token safe to touch: mint and freeze authority status, top-holder concentration, Token-2022 transfer risks, cached DexScreener market context (price, liquidity, 24h volume, FDV, pair age), and the deployer's full launch record from our own recording. Flags MINT_AUTHORITY_LIVE, FREEZE_AUTHORITY_LIVE, CONCENTRATED, TOKEN_2022, SERIAL_DEPLOYER, DEPLOYER_NEVER_GRADUATED, THIN_LIQUIDITY, DEX_DATA_UNAVAILABLE. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.008 per call over x402 at /v1/safety",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -174,7 +174,7 @@ export const FALLBACK_TOOLS = [
   },
   {
     "name": "read",
-    "description": "Extract clean Markdown and metadata from any open web page or PDF (up to 5 MB / 50 pages) to save agent context. Open public sources only — detects and flags anti-bot/CAPTCHA walls honestly without bypassing. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.004 per call over x402 at /v1/read",
+    "description": "Extract clean Markdown and metadata from any open web page or PDF (up to 5 MB / 50 pages) to save agent context. Open public sources only â detects and flags anti-bot/CAPTCHA walls honestly without bypassing. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.004 per call over x402 at /v1/read",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -470,7 +470,7 @@ export const FALLBACK_TOOLS = [
   },
   {
     "name": "perp_spreads",
-    "description": "Cross-exchange perpetual funding and price basis spreads across 6 perp venues (Hyperliquid, Lighter, Paradex, dYdX v4, Aster, Kraken Futures) with liquidity filters and breakeven hours. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/perp-spreads",
+    "description": "Cross-exchange perpetual funding and price basis spreads across 6 perp venues (Hyperliquid, Lighter, Paradex, dYdX v4, Aster, Kraken Futures) with per-leg liquidity, min_vol/min_oi/max_basis_bps filters, and breakeven hours. Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/perp-spreads",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -494,6 +494,21 @@ export const FALLBACK_TOOLS = [
           "type": "number",
           "minimum": 0,
           "description": "Minimum absolute funding spread APR % (default 0)."
+        },
+        "min_vol": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Minimum 24h volume USD required on both legs (default 0)."
+        },
+        "min_oi": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Minimum open interest USD required on both legs (default 0; excludes venues without OI)."
+        },
+        "max_basis_bps": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional maximum absolute mark-price basis in bps (e.g. 50 to exclude skewed thin pairs)."
         },
         "limit": {
           "type": "integer",
@@ -523,7 +538,7 @@ export const FALLBACK_TOOLS = [
   },
   {
     "name": "defi_liquidations",
-    "description": "Multi-chain DeFi liquidation volume and risk index across 35 lending markets and 19 chains (Aave V3/V4, Morpho Blue, Euler V2, Lista, Tydro, HyperLend; 24h and 7d windows). Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/defi-liquidations",
+    "description": "Multi-chain DeFi liquidation volume, recent large events (>= $10k seized / >= $100 bad debt), and bad-debt risk index across 35 lending markets and 19 chains (Aave V3/V4, Morpho Blue, Euler V2, Lista, Tydro, HyperLend; 24h and 7d windows). Facts and flags only, never advice. Free tier: 3 calls per hour per IP, shared with the website; unlimited access costs $0.005 per call over x402 at /v1/defi-liquidations",
     "inputSchema": {
       "type": "object",
       "properties": {
