@@ -94,9 +94,9 @@ claude mcp add --transport http poolproof https://poolproof.ru/mcp
 | MCP Tool | HTTP Endpoint | Price (USDC) | Description |
 |---|---|---:|---|
 | `hip3_rwa` | `GET /v1/hip3-rwa` | `$0.005` | 24/7 Hyperliquid HIP-3 RWA, equities, commodities & pre-IPO (OI, NYSE status, cross-DEX spreads) |
-| `perp_spreads` | `GET /v1/perp-spreads` | `$0.005` | 6-venue perp funding & price basis spreads (HL, Lighter, Paradex, dYdX v4, Aster, Kraken) |
+| `perp_spreads` | `GET /v1/perp-spreads` | `$0.005` | 6-venue perp funding & price basis spreads (`min_vol`, `min_oi`, `max_basis_bps`, `asset_class`, `only_actionable`) |
 | `hl_microstructure` | `GET /v1/hl-microstructure` | `$0.004` | 1m Hyperliquid L2 orderbook (Top 12: spread, $25k slippage, OBI, CVD) + Coinbase spot basis |
-| `defi_liquidations` | `GET /v1/defi-liquidations` | `$0.005` | Aggregated 24h/7d DeFi liquidations across 35 lending markets / 19 chains (no wallet addresses) |
+| `defi_liquidations` | `GET /v1/defi-liquidations` | `$0.005` | 24h/7d DeFi liquidations, large events, and bad-debt flags across 56 lending markets / 21 chains |
 | `chain` | `GET /v1/chain` | `$0.003` | Chain vitality: TVL trend over 1y / 6m / 90d / 30d |
 | `pool` | `GET /v1/pool` | `$0.005` | Yield pool safety: underlying pegs, APY sustainability, emission dependence, exit depth |
 | `launch` | `GET /v1/launch` | `$0.005` | pump.fun creator history: launch count, graduation record, self-buy curve flag |
