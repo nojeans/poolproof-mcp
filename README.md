@@ -14,6 +14,19 @@ Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **
 
 ---
 
+## Live Telegram Radar & Mini App
+
+Prefer live market alerts or interactive chat lookups alongside the MCP server?
+
+- **Public Alert Channel (Unofficial):** [@hip3_edge_alerts](https://t.me/hip3_edge_alerts) — 24/7 Hyperliquid HIP-3 stock & gold perps while NYSE is closed, 6-DEX funding arb (basis, fees & hours to BE), HL L2 10bp depth & $25k slip, plus daily digest.
+- **Interactive Bot:** [@hip3_edge_bot](https://t.me/hip3_edge_bot) — on-demand `/ticker`, `/hip3`, `/spread`, `/carry`, `/book`, `/liqs`, `/track`, `/xray`, `/alerts` + free group installation (admin opt-in `/autoxray`).
+- **Telegram Mini App / Web Terminal:** [poolproof.ru/tg-app](https://poolproof.ru/tg-app)
+- **Public Signal Log & NYSE Open Check:** [poolproof.ru/track](https://poolproof.ru/track)
+
+> Unofficial · Facts & flags only · Not investment advice.
+
+---
+
 ## Quick Start
 
 ### Option 1: One-line `stdio` MCP proxy (free tier + optional x402 auto-pay)
