@@ -4,7 +4,19 @@
   "title": "Poolproof — DeFi Checks & Open-Web Utilities",
   "description": "23 DeFi/Solana/EVM/market and open-web/dev tools with free tier and x402 Base USDC auto-pay.",
   "websiteUrl": "https://poolproof.ru",
-  "version": "1.0.1",
+  "version": "1.0.2",
+  "icons": [
+    {
+      "src": "https://poolproof.ru/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://poolproof.ru/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/nojeans/poolproof-mcp",
     "source": "github"
@@ -13,7 +25,7 @@
     {
       "registryType": "npm",
       "identifier": "poolproof-mcp",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "transport": {
         "type": "stdio"
       },
