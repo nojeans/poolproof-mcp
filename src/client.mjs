@@ -11,7 +11,7 @@ import {
 const TOOL_NAME_RE = /^[a-z0-9_]{1,64}$/;
 const TOOLS_CACHE_TTL_MS = 5 * 60 * 1000;
 const RATE_LIMIT_MARKER = "Free tier limit reached";
-const USER_AGENT = "poolproof-mcp/1.0.0";
+const USER_AGENT = "poolproof-mcp/1.0.1";
 
 function validateArgsAgainstSchema(name, args, schema) {
   if (!isPlainObject(schema)) return null;

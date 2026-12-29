@@ -4,7 +4,7 @@ import { PoolproofClient } from "./client.mjs";
 import { loadConfig } from "./config.mjs";
 
 export const PACKAGE_NAME = "poolproof-mcp";
-export const PACKAGE_VERSION = "1.0.0";
+export const PACKAGE_VERSION = "1.0.1";
 
 export function createPoolproofServer(config = loadConfig()) {
   const client = new PoolproofClient(config);

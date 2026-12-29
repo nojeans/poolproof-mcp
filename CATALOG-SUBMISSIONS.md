@@ -1,13 +1,13 @@
-# Poolproof Catalog Status (Verified 2026-12-27)
+# Poolproof Catalog Status (Verified 2026-12-29)
 
 All live listings and submission statuses for Poolproof (`https://poolproof.ru`, `https://github.com/nojeans/poolproof-mcp`, `https://www.npmjs.com/package/poolproof-mcp`).
 
 - **Name:** `Poolproof` / `poolproof-mcp`
-- **npm Package:** `https://www.npmjs.com/package/poolproof-mcp` (`npx -y poolproof-mcp`, `1.0.0`)
-- **Repository:** `https://github.com/nojeans/poolproof-mcp` (12 discovery topics added)
-- **Remote MCP (Streamable HTTP):** `https://poolproof.ru/mcp` (`23` interactive JSON tools)
+- **npm Package:** `https://www.npmjs.com/package/poolproof-mcp` (`npx -y poolproof-mcp`, `1.0.1`)
+- **Repository:** `https://github.com/nojeans/poolproof-mcp` (12 discovery topics, CI workflow, `SECURITY.md`, `glama.json`)
+- **Remote MCP (Streamable HTTP):** `https://poolproof.ru/mcp` (`23` interactive JSON tools with `annotations`)
 - **OpenAPI 3.1 (`1.5.0`):** `https://poolproof.ru/openapi.json` (`24` endpoints)
-- **x402 Discovery:** `https://poolproof.ru/.well-known/x402` (`24` endpoints, Base USDC `eip155:8453`)
+- **Discovery Manifests:** `/.well-known/x402.json` (v2), `/.well-known/x402` (v1/v2), `/.well-known/mcp/server-card.json`, `/.well-known/agent-card.json` (A2A), `/.well-known/glama.json`, `/.well-known/security.txt`, `/llms-full.txt`
 
 ---
 
@@ -16,7 +16,7 @@ All live listings and submission statuses for Poolproof (`https://poolproof.ru`,
 1. **Coinbase x402 Bazaar — LIVE (`24/24`)**
    - Indexed via Coinbase CDP Facilitator across all 24 endpoints (23 interactive JSON tools `$0.003–$0.020` + `/v1/export/creators` `$0.250` hourly `.csv.gz` export of 772k+ deployers).
 2. **Official MCP Registry (`registry.modelcontextprotocol.io`) — LIVE (`2` entries)**
-   - `io.github.nojeans/poolproof-mcp@1.0.0` (`status: "active"`, published via GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml`).
+   - `io.github.nojeans/poolproof-mcp@1.0.1` (`status: "active"`, published via GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml`).
    - Verify: `https://registry.modelcontextprotocol.io/v0/servers?search=poolproof-mcp`
    - Legacy remote entry `ru.poolproof/checks` is also still `active`.
 3. **Glama (`glama.ai`) — LIVE (Auto-Indexed)**

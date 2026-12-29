@@ -1,6 +1,6 @@
 {
   "name": "poolproof-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "io.github.nojeans/poolproof-mcp",
   "description": "MCP server for Poolproof — 23 machine-payable DeFi/Solana/EVM/market-feed checks and open-web/domain/developer utilities with seamless x402 Base USDC auto-pay",
   "type": "module",
