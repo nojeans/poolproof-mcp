@@ -6,8 +6,9 @@
 [![MCP](https://img.shields.io/badge/MCP-23%20tools-6b5ce7)](https://poolproof.ru/mcp)
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20USDC-0052ff)](https://poolproof.ru/.well-known/x402.json)
 [![M8ven Score](https://m8ven.ai/badge/mcp/nojeans-poolproof-mcp-zfssgw?v=9b709c1efb54423c1dda2838dca26e27)](https://m8ven.ai/mcp/nojeans-poolproof-mcp-zfssgw?s=readme)
+[![Glama MCP](https://glama.ai/mcp/servers/nojeans/poolproof-mcp/badges/score.svg)](https://glama.ai/mcp/servers/nojeans/poolproof-mcp)
 
-Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **23 machine-payable tools** combining DeFi/Solana/EVM verification checks, live cross-venue market/risk feeds (Hyperliquid HIP-3 RWA/equities, 6-venue perp spreads, 1m L2 microstructure, multi-chain DeFi liquidations across 56 lending markets / 21 chains), and open-web, domain, developer, and public-source utilities for autonomous AI agents.
+Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **23 machine-payable tools** combining DeFi/Solana/EVM verification checks, live cross-venue market/risk feeds (Hyperliquid HIP-3 RWA/equities, 6-venue perp spreads, 1m Hyperliquid L2 orderbook depth & slippage, multi-chain DeFi liquidations across 64 lending markets / 23 chains), and open-web, domain, developer, and public-source utilities for autonomous AI agents.
 
 **No accounts, no API keys, no monthly subscriptions.** Try any tool on the free tier (`3 calls/hour/IP`), or pass an optional Base USDC wallet key to let `poolproof-mcp` automatically settle `$0.003–$0.020` micro-payments over **x402 v2** when the free tier limit is reached. Checks returning `ok: false` are never settled.
 
@@ -49,6 +50,10 @@ npx -y github:nojeans/poolproof-mcp
 ```text
 https://poolproof.ru/mcp
 ```
+
+### Option 3: Browse & test online on Glama
+
+See the [Glama MCP server listing](https://glama.ai/mcp/servers/nojeans/poolproof-mcp) to browse all 23 tools, check the quality score, and test endpoints online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ---
 
@@ -185,7 +190,7 @@ Add a **dedicated low-balance Base wallet** to `env`:
 | `hip3_rwa` | `GET /v1/hip3-rwa` | `$0.005` | 24/7 Hyperliquid HIP-3 RWA, equities, commodities & pre-IPO (OI, NYSE status, cross-DEX spreads) |
 | `perp_spreads` | `GET /v1/perp-spreads` | `$0.005` | 6-venue perp funding & price basis spreads (`min_vol`, `min_oi`, `max_basis_bps`, `asset_class`, `only_actionable`) |
 | `hl_microstructure` | `GET /v1/hl-microstructure` | `$0.004` | 1m Hyperliquid L2 orderbook (Top 12: spread, $25k slippage, OBI, CVD) + Coinbase spot basis |
-| `defi_liquidations` | `GET /v1/defi-liquidations` | `$0.005` | 24h/7d DeFi liquidations, large events, and bad-debt flags across 56 lending markets / 21 chains |
+| `defi_liquidations` | `GET /v1/defi-liquidations` | `$0.005` | 24h/7d DeFi liquidations, large events, and bad-debt flags across 64 lending markets / 23 chains |
 | `chain` | `GET /v1/chain` | `$0.003` | Chain vitality: TVL trend over 1y / 6m / 90d / 30d |
 | `pool` | `GET /v1/pool` | `$0.005` | Yield pool safety: underlying pegs, APY sustainability, emission dependence, exit depth |
 | `launch` | `GET /v1/launch` | `$0.005` | pump.fun creator history: launch count, graduation record, self-buy curve flag |
