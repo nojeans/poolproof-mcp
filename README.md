@@ -5,7 +5,7 @@
 [![Node >=20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](package.json)
 [![MCP](https://img.shields.io/badge/MCP-23%20tools-6b5ce7)](https://poolproof.ru/mcp)
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20USDC-0052ff)](https://poolproof.ru/.well-known/x402.json)
-[![M8ven Score](https://m8ven.ai/badge/mcp/nojeans/poolproof-mcp)](https://m8ven.ai/mcp/nojeans/poolproof-mcp?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/nojeans-poolproof-mcp-zfssgw?v=9b709c1efb54423c1dda2838dca26e27)](https://m8ven.ai/mcp/nojeans-poolproof-mcp-zfssgw?s=readme)
 
 Model Context Protocol (MCP) server for [Poolproof](https://poolproof.ru) — **23 machine-payable tools** combining DeFi/Solana/EVM verification checks, live cross-venue market/risk feeds (Hyperliquid HIP-3 RWA/equities, 6-venue perp spreads, 1m L2 microstructure, multi-chain DeFi liquidations across 56 lending markets / 21 chains), and open-web, domain, developer, and public-source utilities for autonomous AI agents.
 
